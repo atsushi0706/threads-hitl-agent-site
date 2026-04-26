@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>データ削除手順 / Data Deletion Instructions — threads-hitl-agent</title>
+<style>
+:root {
+  --bg: #0e0e10;
+  --surface: #18181b;
+  --text: #f4f4f5;
+  --text-muted: #a1a1aa;
+  --accent: #6366f1;
+  --accent-hover: #818cf8;
+  --border: #27272a;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Hiragino Kaku Gothic ProN", "Noto Sans JP", sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.8;
+  -webkit-font-smoothing: antialiased;
+}
+.container { max-width: 800px; margin: 0 auto; padding: 0 24px; }
+header {
+  padding: 24px 0;
+  border-bottom: 1px solid var(--border);
+}
+header .container { display: flex; justify-content: space-between; align-items: center; }
+.logo { font-size: 1.15rem; font-weight: 700; letter-spacing: -0.02em; }
+nav a { color: var(--text-muted); text-decoration: none; margin-left: 24px; font-size: 0.9rem; }
+nav a:hover { color: var(--text); }
+main { padding: 56px 0 80px; }
+main h1 {
+  font-size: 2rem; font-weight: 800;
+  letter-spacing: -0.02em; margin-bottom: 12px;
+}
+main h2 {
+  font-size: 1.4rem; font-weight: 700;
+  margin: 48px 0 16px; letter-spacing: -0.01em;
+  padding-bottom: 8px; border-bottom: 1px solid var(--border);
+}
+main h3 { font-size: 1.1rem; margin: 32px 0 12px; }
+main p { margin-bottom: 16px; color: var(--text); }
+main ul, main ol { margin: 12px 0 20px 24px; }
+main li { margin-bottom: 8px; color: var(--text); }
+main strong { color: var(--text); font-weight: 600; }
+main a { color: var(--accent-hover); text-decoration: underline; }
+main blockquote {
+  border-left: 4px solid var(--accent);
+  background: var(--surface);
+  padding: 16px 20px;
+  margin: 20px 0;
+  border-radius: 0 8px 8px 0;
+  color: var(--text-muted);
+  font-size: 0.95rem;
+}
+main blockquote p:last-child { margin-bottom: 0; }
+main code {
+  background: var(--surface);
+  padding: 2px 8px;
+  border-radius: 4px;
+  font-size: 0.9em;
+  color: var(--accent-hover);
+}
+main hr {
+  border: none;
+  border-top: 1px solid var(--border);
+  margin: 40px 0;
+}
+main table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 20px 0;
+  background: var(--surface);
+  border-radius: 8px;
+  overflow: hidden;
+}
+main table th, main table td {
+  padding: 12px 16px;
+  text-align: left;
+  border-bottom: 1px solid var(--border);
+}
+main table th { background: rgba(99,102,241,0.1); font-weight: 600; }
+main table tr:last-child td { border-bottom: none; }
+main dl dt { font-weight: 600; margin-top: 16px; }
+main dl dd { margin: 4px 0 16px 24px; color: var(--text-muted); }
+footer {
+  border-top: 1px solid var(--border);
+  padding: 32px 0;
+  text-align: center;
+  color: var(--text-muted);
+  font-size: 0.85rem;
+}
+footer a { color: var(--text-muted); margin: 0 12px; text-decoration: none; }
+footer a:hover { color: var(--text); }
+@media (max-width: 640px) {
+  main h1 { font-size: 1.5rem; }
+  main h2 { font-size: 1.2rem; }
+  main { padding: 32px 0 56px; }
+  nav a { margin-left: 12px; font-size: 0.8rem; }
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="container">
+    <div class="logo"><a href="../index.html" style="color:inherit;text-decoration:none">threads-hitl-agent</a></div>
+    <nav>
+      <a href="../index.html">トップ</a>
+      <a href="privacy_policy.html">プライバシー</a>
+      <a href="terms_of_service.html">利用規約</a>
+      <a href="data_deletion.html">データ削除</a>
+    </nav>
+  </div>
+</header>
+<main>
+  <div class="container">
+    <h1>データ削除手順 / Data Deletion Instructions</h1>
+<p>最終更新日: 2026年4月26日</p>
+<blockquote>
+<p><strong>注</strong>: Meta App Reviewでは、ユーザーがいつでもデータ削除依頼できる手順を公開URLで提示することが必須要件です。このページは公開URLとして配置してください。</p>
+</blockquote>
+<hr />
+<h2>threads-hitl-agent からあなたのデータを削除する方法</h2>
+<p>threads-hitl-agent は以下の3つの削除手順を提供しています。お好みの方法を選択してください。</p>
+<h2>方法1: サービス内から削除する(最も簡単)</h2>
+<ol>
+<li>[https://example.com/login] にログインします</li>
+<li>画面右上のメニューから「設定」を開きます</li>
+<li>「アカウント削除」セクションの「データを完全に削除」ボタンをクリックします</li>
+<li>確認ダイアログで「削除する」を選択します</li>
+<li><strong>30日以内</strong>に、以下のデータが復元不能な形で削除されます:
+   - アカウント情報
+   - 連携Threadsアクセストークン
+   - 投稿履歴・メトリクス・編集履歴
+   - 課金情報</li>
+</ol>
+<h2>方法2: Threads側から連携を解除する</h2>
+<p>Meta Platforms のThreads自体から本サービスの連携を解除することもできます。</p>
+<ol>
+<li>Threadsアプリ または https://www.threads.net/ にログイン</li>
+<li>プロフィール画面 → 設定 → ウェブサイトのアクセス許可</li>
+<li><strong>threads-hitl-agent</strong> を見つけ、削除する</li>
+<li>連携解除と同時に、当方が保持しているアクセストークンは即時破棄されます</li>
+</ol>
+<p>ただし、本サービスのアカウントそのものは残ります。アカウントごと削除したい場合は方法1または方法3を併用してください。</p>
+<h2>方法3: メールで削除依頼を送る</h2>
+<p>以下の宛先までデータ削除依頼メールを送ってください。</p>
+<ul>
+<li><strong>宛先</strong>: [contact@example.com]</li>
+<li><strong>件名</strong>: 「データ削除依頼」</li>
+<li><strong>本文</strong>:</li>
+<li>登録メールアドレス</li>
+<li>Threadsユーザー名(@で始まるハンドル)</li>
+<li>削除希望理由(任意)</li>
+</ul>
+<p>依頼受信後、本人確認の上、<strong>14営業日以内</strong>にデータ削除を完了し、ご報告いたします。</p>
+<hr />
+<h2>削除されるデータ</h2>
+<table>
+<thead>
+<tr>
+<th>データ種別</th>
+<th>削除タイミング</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>アカウント情報(メール、表示名等)</td>
+<td>退会後30日経過後</td>
+</tr>
+<tr>
+<td>Threadsアクセストークン</td>
+<td>連携解除と同時(即時)</td>
+</tr>
+<tr>
+<td>投稿内容・メトリクス</td>
+<td>退会後30日経過後</td>
+</tr>
+<tr>
+<td>編集・承認操作ログ</td>
+<td>退会後30日経過後</td>
+</tr>
+<tr>
+<td>課金情報(Stripe保管分)</td>
+<td>Stripeの保管ポリシーに準拠(法定保管期間あり)</td>
+</tr>
+<tr>
+<td>アクセスログ</td>
+<td>取得から最長180日</td>
+</tr>
+</tbody>
+</table>
+<h2>削除できないデータ</h2>
+<p>以下のデータは法令上または技術的理由から削除できない場合があります。</p>
+<ul>
+<li>法令上保管義務のあるデータ(税法に基づく取引記録等、最長7年)</li>
+<li>バックアップシステムに含まれるデータ(自動的に世代管理から削除されますが、最大90日かかる場合があります)</li>
+<li>完全匿名化されて個人を特定できなくなった統計データ</li>
+</ul>
+<hr />
+<h2>お問い合わせ</h2>
+<p>データ削除手順についてご不明な点があれば以下までご連絡ください。</p>
+<ul>
+<li>運営者: [運営者名]</li>
+<li>連絡先: [contact@example.com]</li>
+</ul>
+  </div>
+</main>
+<footer>
+  <div class="container">
+    <a href="../index.html">トップ</a>
+    <a href="privacy_policy.html">プライバシーポリシー</a>
+    <a href="terms_of_service.html">利用規約</a>
+    <a href="data_deletion.html">データ削除手順</a>
+    <div style="margin-top:12px">© 2026 threads-hitl-agent</div>
+  </div>
+</footer>
+</body>
+</html>

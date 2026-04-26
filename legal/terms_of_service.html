@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>利用規約 / Terms of Service — threads-hitl-agent</title>
+<style>
+:root {
+  --bg: #0e0e10;
+  --surface: #18181b;
+  --text: #f4f4f5;
+  --text-muted: #a1a1aa;
+  --accent: #6366f1;
+  --accent-hover: #818cf8;
+  --border: #27272a;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Hiragino Kaku Gothic ProN", "Noto Sans JP", sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.8;
+  -webkit-font-smoothing: antialiased;
+}
+.container { max-width: 800px; margin: 0 auto; padding: 0 24px; }
+header {
+  padding: 24px 0;
+  border-bottom: 1px solid var(--border);
+}
+header .container { display: flex; justify-content: space-between; align-items: center; }
+.logo { font-size: 1.15rem; font-weight: 700; letter-spacing: -0.02em; }
+nav a { color: var(--text-muted); text-decoration: none; margin-left: 24px; font-size: 0.9rem; }
+nav a:hover { color: var(--text); }
+main { padding: 56px 0 80px; }
+main h1 {
+  font-size: 2rem; font-weight: 800;
+  letter-spacing: -0.02em; margin-bottom: 12px;
+}
+main h2 {
+  font-size: 1.4rem; font-weight: 700;
+  margin: 48px 0 16px; letter-spacing: -0.01em;
+  padding-bottom: 8px; border-bottom: 1px solid var(--border);
+}
+main h3 { font-size: 1.1rem; margin: 32px 0 12px; }
+main p { margin-bottom: 16px; color: var(--text); }
+main ul, main ol { margin: 12px 0 20px 24px; }
+main li { margin-bottom: 8px; color: var(--text); }
+main strong { color: var(--text); font-weight: 600; }
+main a { color: var(--accent-hover); text-decoration: underline; }
+main blockquote {
+  border-left: 4px solid var(--accent);
+  background: var(--surface);
+  padding: 16px 20px;
+  margin: 20px 0;
+  border-radius: 0 8px 8px 0;
+  color: var(--text-muted);
+  font-size: 0.95rem;
+}
+main blockquote p:last-child { margin-bottom: 0; }
+main code {
+  background: var(--surface);
+  padding: 2px 8px;
+  border-radius: 4px;
+  font-size: 0.9em;
+  color: var(--accent-hover);
+}
+main hr {
+  border: none;
+  border-top: 1px solid var(--border);
+  margin: 40px 0;
+}
+main table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 20px 0;
+  background: var(--surface);
+  border-radius: 8px;
+  overflow: hidden;
+}
+main table th, main table td {
+  padding: 12px 16px;
+  text-align: left;
+  border-bottom: 1px solid var(--border);
+}
+main table th { background: rgba(99,102,241,0.1); font-weight: 600; }
+main table tr:last-child td { border-bottom: none; }
+main dl dt { font-weight: 600; margin-top: 16px; }
+main dl dd { margin: 4px 0 16px 24px; color: var(--text-muted); }
+footer {
+  border-top: 1px solid var(--border);
+  padding: 32px 0;
+  text-align: center;
+  color: var(--text-muted);
+  font-size: 0.85rem;
+}
+footer a { color: var(--text-muted); margin: 0 12px; text-decoration: none; }
+footer a:hover { color: var(--text); }
+@media (max-width: 640px) {
+  main h1 { font-size: 1.5rem; }
+  main h2 { font-size: 1.2rem; }
+  main { padding: 32px 0 56px; }
+  nav a { margin-left: 12px; font-size: 0.8rem; }
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="container">
+    <div class="logo"><a href="../index.html" style="color:inherit;text-decoration:none">threads-hitl-agent</a></div>
+    <nav>
+      <a href="../index.html">トップ</a>
+      <a href="privacy_policy.html">プライバシー</a>
+      <a href="terms_of_service.html">利用規約</a>
+      <a href="data_deletion.html">データ削除</a>
+    </nav>
+  </div>
+</header>
+<main>
+  <div class="container">
+    <h1>利用規約 / Terms of Service</h1>
+<p>最終更新日: 2026年4月26日</p>
+<blockquote>
+<p><strong>【記入必須】サービス開始前に以下を埋めてください</strong>
+- 運営者名: [運営者名 or 屋号]
+- 連絡先メール: [contact@example.com]</p>
+</blockquote>
+<h2>第1条(適用)</h2>
+<p>本利用規約(以下「本規約」)は、<a href="以下「当方」">運営者名</a>が提供するThreads投稿管理ツール <strong>threads-hitl-agent</strong>(以下「本サービス」)の利用条件を定めるものです。本サービスを利用する全ての利用者(以下「ユーザー」)は、本規約に同意したものとみなします。</p>
+<h2>第2条(サービス概要)</h2>
+<p>本サービスは以下の機能を提供します。</p>
+<ol>
+<li>ユーザー自身のThreadsアカウントとOAuth連携し、Threads投稿を予約・自動投稿する機能</li>
+<li>AI(Google Gemini API)を使用した投稿下書き生成</li>
+<li>生成された下書きの編集・承認・却下を含む人間の最終判断ステップ(HITL: Human-In-The-Loop)</li>
+<li>投稿後のエンゲージメントメトリクス可視化</li>
+<li>上記に付随する機能</li>
+</ol>
+<h2>第3条(利用登録)</h2>
+<ol>
+<li>本サービスの利用には、メールアドレスでのアカウント登録が必要です。</li>
+<li>ユーザーは虚偽の情報を登録してはなりません。</li>
+<li>当方は、登録申請者が以下に該当する場合、登録を拒否することがあります。
+   - 過去に本規約違反等の理由でアカウントを停止された方
+   - その他、当方が登録を不適切と判断した場合</li>
+</ol>
+<h2>第4条(料金及び支払方法)</h2>
+<ol>
+<li>本サービスの月額料金は <strong>¥3,980(税込)</strong> とします。</li>
+<li>課金は決済代行業者 Stripe 等を通じて毎月自動的に処理されます。</li>
+<li>ユーザーはいつでも次回更新前に解約可能です。日割り返金は行いません。</li>
+<li>料金は予告なく改定される場合があります。改定の場合、適用前30日以上の猶予期間を設けます。</li>
+</ol>
+<h2>第5条(BYO-key 方針)</h2>
+<ol>
+<li>AI下書き生成にはユーザー自身のGoogle Gemini APIキーを使用します(BYO-key)。</li>
+<li>APIキーはユーザーのブラウザlocalStorageにのみ保存され、当方サーバーには送信されません。</li>
+<li>Gemini API利用に伴うGoogle社への支払いは、ユーザー自身が Google社と直接行うものとします。当方はGemini APIの利用料金について一切責任を負いません。</li>
+</ol>
+<h2>第6条(ユーザーが投稿する内容の責任)</h2>
+<ol>
+<li><strong>本サービスを通じて投稿される全てのコンテンツの責任はユーザー本人に帰属します。</strong></li>
+<li>AI生成された下書きであっても、ユーザーが承認・投稿ボタンを押した時点で、ユーザー自身による投稿とみなされます。</li>
+<li>ユーザーは、投稿内容が以下に該当しないことを保証するものとします。
+   - Meta Platformsの利用規約・コミュニティ規定への違反
+   - 第三者の知的財産権・名誉権・プライバシー権その他の権利の侵害
+   - 違法行為(誹謗中傷、わいせつ、薬物、暴力等)を助長する内容
+   - 虚偽情報、誤解を招く情報、医療・法律・金融等の専門領域における誤誘導
+   - スパム、詐欺、ねずみ講等
+   - その他公序良俗に反する内容</li>
+</ol>
+<h2>第7条(禁止事項)</h2>
+<p>ユーザーは以下の行為をしてはなりません。</p>
+<ol>
+<li>法令または本規約に違反する行為</li>
+<li>Meta Platforms、Google LLC、その他の関係事業者の利用規約に違反する行為</li>
+<li>本サービスの運営を妨害する行為</li>
+<li>リバースエンジニアリング、不正アクセス、サーバーへの過度な負荷をかける行為</li>
+<li>自動化スクリプトを用いた本サービスの不正な操作</li>
+<li>同一人物が複数アカウントを保有する行為(別途認められた場合を除く)</li>
+<li>本サービスのアクセストークン・APIキーを第三者に提供・転売する行為</li>
+<li>当方または第三者のサービスを誹謗中傷する行為</li>
+<li>その他、当方が不適切と判断する行為</li>
+</ol>
+<h2>第8条(Threadsアカウント停止リスクに関する免責)</h2>
+<ol>
+<li>本サービスはMeta Platforms社の Threads API を正規ルートで利用していますが、Meta社のポリシー判断によりユーザーのThreadsアカウントが警告・制限・停止される可能性があります。</li>
+<li>当方は、当方の故意または重大な過失による場合を除き、ユーザーのThreadsアカウントの停止・凍結に対して責任を負いません。</li>
+<li>ユーザーは、Meta社のコミュニティガイドラインを遵守する責任を自ら負うものとします。</li>
+</ol>
+<h2>第9条(知的財産権)</h2>
+<ol>
+<li>本サービスのソースコード、UI、文言、ロゴ等の知的財産権は当方または正当な権利者に帰属します。</li>
+<li>ユーザーが本サービス経由で生成・投稿したコンテンツの権利はユーザーに帰属します。</li>
+</ol>
+<h2>第10条(サービスの変更・中断・終了)</h2>
+<ol>
+<li>当方は、ユーザーへの予告の上で本サービスの内容を変更できるものとします。</li>
+<li>当方は、メンテナンス・障害対応のため本サービスを一時的に中断することがあります。</li>
+<li>重大な事業上の判断により本サービスを終了する場合、当方は終了の30日以上前にユーザーに通知します。</li>
+</ol>
+<h2>第11条(契約解除)</h2>
+<p>ユーザーが本規約に違反した場合、当方は事前通告なしにユーザーアカウントを停止または削除することがあります。</p>
+<h2>第12条(免責)</h2>
+<ol>
+<li>本サービスは「現状のまま」提供されるものとし、当方は本サービスの完全性・正確性・有用性を保証しません。</li>
+<li>当方は、本サービスの利用により生じたユーザーの損害について、当方の故意または重大な過失による場合を除き、責任を負いません。</li>
+<li>当方が責任を負う場合でも、当方の損害賠償責任は、当該ユーザーが本サービスに対して直近12ヶ月に支払った金額を上限とします。</li>
+</ol>
+<h2>第13条(準拠法・裁判管轄)</h2>
+<p>本規約は日本法に準拠し、本サービスに関する紛争は[運営者所在地の管轄裁判所]を専属的合意管轄裁判所とします。</p>
+<h2>第14条(規約の変更)</h2>
+<p>本規約は予告なく変更される場合があります。重大な変更はサービス内またはメールで30日以上前に通知します。</p>
+<h2>第15条(お問い合わせ)</h2>
+<ul>
+<li>運営者: [運営者名]</li>
+<li>連絡先: [contact@example.com]</li>
+</ul>
+  </div>
+</main>
+<footer>
+  <div class="container">
+    <a href="../index.html">トップ</a>
+    <a href="privacy_policy.html">プライバシーポリシー</a>
+    <a href="terms_of_service.html">利用規約</a>
+    <a href="data_deletion.html">データ削除手順</a>
+    <div style="margin-top:12px">© 2026 threads-hitl-agent</div>
+  </div>
+</footer>
+</body>
+</html>

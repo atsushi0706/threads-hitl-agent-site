@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>threads-hitl-agent — Threads投稿の下書き生成・予約・分析を1つに</title>
+<meta name="description" content="AIが下書きを生成、あなたが承認、自動で予約投稿。Threads運用を「思考」に集中させる、人間中心のSaaSツール。">
+<style>
+:root {
+  --bg: #0e0e10;
+  --surface: #18181b;
+  --text: #f4f4f5;
+  --text-muted: #a1a1aa;
+  --accent: #6366f1;
+  --accent-hover: #818cf8;
+  --border: #27272a;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Hiragino Kaku Gothic ProN", "ヒラギノ角ゴ ProN", "Noto Sans JP", sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.7;
+  -webkit-font-smoothing: antialiased;
+}
+.container { max-width: 1080px; margin: 0 auto; padding: 0 24px; }
+
+header {
+  padding: 24px 0;
+  border-bottom: 1px solid var(--border);
+}
+header .container {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.logo { font-size: 1.25rem; font-weight: 700; letter-spacing: -0.02em; }
+nav a {
+  color: var(--text-muted);
+  text-decoration: none;
+  margin-left: 32px;
+  font-size: 0.95rem;
+  transition: color .2s;
+}
+nav a:hover { color: var(--text); }
+
+.hero {
+  padding: 96px 0 80px;
+  text-align: center;
+  background: radial-gradient(ellipse at top, rgba(99,102,241,0.15), transparent);
+}
+.hero h1 {
+  font-size: 3rem;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  line-height: 1.2;
+  margin-bottom: 24px;
+}
+.hero h1 span { color: var(--accent); }
+.hero p {
+  font-size: 1.2rem;
+  color: var(--text-muted);
+  max-width: 640px;
+  margin: 0 auto 40px;
+}
+.cta-primary {
+  display: inline-block;
+  background: var(--accent);
+  color: white;
+  padding: 16px 40px;
+  border-radius: 12px;
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 1.05rem;
+  transition: background .2s;
+}
+.cta-primary:hover { background: var(--accent-hover); }
+.hero-note { margin-top: 16px; color: var(--text-muted); font-size: 0.9rem; }
+
+section { padding: 80px 0; }
+section h2 {
+  font-size: 2rem;
+  font-weight: 700;
+  text-align: center;
+  margin-bottom: 56px;
+  letter-spacing: -0.02em;
+}
+
+.features {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 24px;
+}
+.feature {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 32px 28px;
+}
+.feature .icon {
+  font-size: 1.8rem;
+  margin-bottom: 16px;
+  display: block;
+}
+.feature h3 {
+  font-size: 1.15rem;
+  margin-bottom: 12px;
+  font-weight: 600;
+}
+.feature p {
+  color: var(--text-muted);
+  font-size: 0.95rem;
+}
+
+.flow {
+  background: var(--surface);
+  border-radius: 24px;
+  padding: 56px 48px;
+  margin: 0 auto;
+  max-width: 880px;
+}
+.flow ol { padding-left: 0; counter-reset: step; list-style: none; }
+.flow li {
+  counter-increment: step;
+  padding: 24px 0 24px 64px;
+  position: relative;
+  border-bottom: 1px solid var(--border);
+}
+.flow li:last-child { border-bottom: none; }
+.flow li::before {
+  content: counter(step);
+  position: absolute;
+  left: 0;
+  top: 28px;
+  width: 40px;
+  height: 40px;
+  background: var(--accent);
+  color: white;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  font-size: 1rem;
+}
+.flow li strong {
+  display: block;
+  font-size: 1.1rem;
+  margin-bottom: 6px;
+}
+.flow li span { color: var(--text-muted); font-size: 0.95rem; }
+
+.pricing {
+  display: flex;
+  justify-content: center;
+}
+.price-card {
+  background: var(--surface);
+  border: 2px solid var(--accent);
+  border-radius: 20px;
+  padding: 48px 56px;
+  max-width: 480px;
+  text-align: center;
+}
+.price-card .badge {
+  display: inline-block;
+  background: var(--accent);
+  color: white;
+  padding: 4px 14px;
+  border-radius: 100px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  margin-bottom: 16px;
+}
+.price-card h3 { font-size: 1.4rem; margin-bottom: 8px; }
+.price-card .price {
+  font-size: 3rem;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  margin: 16px 0 8px;
+}
+.price-card .price .unit {
+  font-size: 1.1rem;
+  color: var(--text-muted);
+  font-weight: 400;
+}
+.price-card ul {
+  list-style: none;
+  text-align: left;
+  margin: 32px 0;
+  padding: 0;
+}
+.price-card li {
+  padding: 8px 0;
+  color: var(--text-muted);
+  font-size: 0.95rem;
+}
+.price-card li::before { content: "✓ "; color: var(--accent); font-weight: 700; }
+
+.faq dt {
+  font-weight: 600;
+  margin-top: 24px;
+  padding: 12px 0;
+  border-top: 1px solid var(--border);
+}
+.faq dd {
+  color: var(--text-muted);
+  font-size: 0.95rem;
+  margin-bottom: 16px;
+}
+.faq dd:last-child { margin-bottom: 0; }
+
+footer {
+  border-top: 1px solid var(--border);
+  padding: 40px 0;
+  text-align: center;
+  color: var(--text-muted);
+  font-size: 0.9rem;
+}
+footer a {
+  color: var(--text-muted);
+  margin: 0 12px;
+  text-decoration: none;
+}
+footer a:hover { color: var(--text); }
+
+@media (max-width: 640px) {
+  .hero h1 { font-size: 2rem; }
+  .hero p { font-size: 1rem; }
+  section { padding: 56px 0; }
+  section h2 { font-size: 1.5rem; margin-bottom: 32px; }
+  .flow { padding: 32px 24px; }
+  nav a { margin-left: 16px; font-size: 0.85rem; }
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="container">
+    <div class="logo">threads-hitl-agent</div>
+    <nav>
+      <a href="#features">特長</a>
+      <a href="#flow">使い方</a>
+      <a href="#pricing">料金</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="container">
+    <h1>AIが下書き、<br>あなたが<span>承認</span>する。</h1>
+    <p>Threads投稿の生成・予約・分析を1つに。<br>人間の判断を最後に必ず挟む、新しい運用ツール。</p>
+    <a href="#pricing" class="cta-primary">詳しく見る</a>
+    <div class="hero-note">※ サービス開始準備中(Meta App Review通過後の公開を予定)</div>
+  </div>
+</section>
+
+<section id="features">
+  <div class="container">
+    <h2>「自動化」じゃなく、「下準備の自動化」</h2>
+    <div class="features">
+      <div class="feature">
+        <span class="icon">🤖</span>
+        <h3>下書きはAI、判断は人間</h3>
+        <p>Gemini 2.5 Flashが1日3本の下書きを生成。あなたは編集・承認・却下を選ぶだけ。最後のボタンは必ず人間が押します。</p>
+      </div>
+      <div class="feature">
+        <span class="icon">🔑</span>
+        <h3>BYO-key で透明に</h3>
+        <p>Gemini APIキーはあなたのブラウザにのみ保存。当方サーバーには一切送信されません。コストもあなたのGoogle無料枠でゼロから。</p>
+      </div>
+      <div class="feature">
+        <span class="icon">📈</span>
+        <h3>長期で「あなたらしさ」を学習</h3>
+        <p>👍👎 と編集履歴から声プロファイルを週次更新。テーマや方針(WHO/WHAT/WHY)は不変、文体だけが進化します。</p>
+      </div>
+      <div class="feature">
+        <span class="icon">📅</span>
+        <h3>予約投稿×24h/7d/30d 分析</h3>
+        <p>朝・午後・夜の予約スケジュール。投稿後は views / likes / replies を3段階のスナップショットで記録、Geminiが週次レポート。</p>
+      </div>
+      <div class="feature">
+        <span class="icon">⚖️</span>
+        <h3>エンゲージメント操作ゼロ</h3>
+        <p>自動いいね・自動フォロー・自動リプライは実装しません。Metaに正規ルートで連携、Meta App Review承認済みの安全運用。</p>
+      </div>
+      <div class="feature">
+        <span class="icon">🎯</span>
+        <h3>6ジャンルのプリセット</h3>
+        <p>心理学・脳科学・ビジネス・歴史・哲学・料理。各ジャンルに権威プールがあり、毎日違う角度の下書きを安定供給。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="flow">
+  <div class="container">
+    <h2>使い方は3ステップ</h2>
+    <div class="flow">
+      <ol>
+        <li>
+          <strong>連携する</strong>
+          <span>Threadsアカウントをワンクリックで承認。Meta公式のOAuth経由なので安全。Gemini APIキーをブラウザに登録します。</span>
+        </li>
+        <li>
+          <strong>確認する</strong>
+          <span>毎朝、Geminiが3本の下書きを生成。スマホでもPCでも、編集・承認・却下を直感的に。</span>
+        </li>
+        <li>
+          <strong>任せる</strong>
+          <span>承認した投稿は予約時刻に自動投稿。24時間後・7日後・30日後にメトリクスを自動取得し、ダッシュボードに表示。</span>
+        </li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<section id="pricing">
+  <div class="container">
+    <h2>シンプルな料金プラン</h2>
+    <div class="pricing">
+      <div class="price-card">
+        <div class="badge">単一プラン</div>
+        <h3>Standard</h3>
+        <div class="price">¥3,980<span class="unit">/月(税込)</span></div>
+        <ul>
+          <li>1日3投稿の下書き生成</li>
+          <li>HITL承認 + 予約投稿</li>
+          <li>24h/7d/30d メトリクス追跡</li>
+          <li>Gemini 週次レポート</li>
+          <li>声プロファイル自動学習</li>
+          <li>いつでも解約可能</li>
+        </ul>
+        <a href="#" class="cta-primary">準備中</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="faq">
+  <div class="container">
+    <h2>よくある質問</h2>
+    <dl class="faq">
+      <dt>Threads アカウントは凍結されませんか?</dt>
+      <dd>本サービスはMeta公式の Threads Graph API を、Meta App Review を通過した正規ルートで利用しています。エンゲージメント操作型の自動化は一切行わず、人間の最終承認を必須としているため、Meta規約に完全準拠です。</dd>
+
+      <dt>Gemini APIキーをサーバーに預けないって本当ですか?</dt>
+      <dd>はい。あなたのブラウザの localStorage にのみ保存され、サーバーへ送信されません。下書き生成リクエストもブラウザから直接Google APIを叩く設計です。</dd>
+
+      <dt>解約はいつでもできますか?</dt>
+      <dd>管理画面からいつでもワンクリック解約可能です。日割り返金はありませんが、解約後も契約期間終了までは利用できます。</dd>
+
+      <dt>投稿の最終責任は誰?</dt>
+      <dd>あなたです。AIが生成した下書きでも、あなたが「承認」ボタンを押した瞬間からあなたの投稿として扱われます。投稿前に必ず内容をご確認ください。</dd>
+
+      <dt>データは退会したらどうなりますか?</dt>
+      <dd>退会後30日経過後、復元不能な形で全データが削除されます。連携解除のみ行いたい場合は管理画面の「連携解除」ボタン、または Threads アプリの設定からも実行できます。詳しくは<a href="legal/data_deletion.html" style="color:var(--accent-hover)">データ削除手順</a>をご覧ください。</dd>
+    </dl>
+  </div>
+</section>
+
+<footer>
+  <div class="container">
+    <div>
+      <a href="legal/privacy_policy.html">プライバシーポリシー</a>
+      <a href="legal/terms_of_service.html">利用規約</a>
+      <a href="legal/data_deletion.html">データ削除手順</a>
+      <a href="mailto:contact@example.com">お問い合わせ</a>
+    </div>
+    <div style="margin-top:16px">© 2026 threads-hitl-agent</div>
+  </div>
+</footer>
+
+</body>
+</html>
